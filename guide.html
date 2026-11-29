@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which statistical test do I use? A guide for pharma QC and CMC – CMC Stats</title>
+<meta name="description" content="Answer two or three questions and get the right test for your pharma data: normality, precision limits, TOST equivalence, ANOVA, Ppk capability, tolerance intervals, regression and more, with the JMP menu path.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><script src="assets/theme.js"></script>
+<style>
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.crumbs li{font-size:14px;color:var(--muted);background:var(--field);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px}
+.q{margin:0 0 18px;font-size:24px;font-weight:600;line-height:1.3}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{font:inherit;font-size:17px;line-height:1.4;text-align:left;padding:14px 18px;border-radius:8px;border:1px solid var(--line-strong);background:var(--field);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--accent);background:var(--accent-tint)}
+.opt:focus-visible,.ctl:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ctls{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.ctl{font:inherit;font-size:15px;padding:10px 16px;border-radius:8px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);cursor:pointer}
+.res-k{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--muted)}
+.res-t{margin:0 0 14px;font-size:28px;font-weight:600;line-height:1.25}
+.res p{margin:0 0 14px;font-size:17px;line-height:1.55}
+.res h3{margin:22px 0 8px;font-size:15px;font-weight:600}
+.res ul{margin:0;padding-left:20px;font-size:16px;line-height:1.55}
+.jmp{font-family:"JetBrains Mono",monospace;font-size:14px;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:block}
+.lesson{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line-strong);color:var(--muted)}
+.tag.free{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.lesson a{font-size:16px;font-weight:600}
+.lesson span.nm{font-size:16px;font-weight:600}
+table.all{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+table.all th{text-align:left;font-weight:600;padding:10px 12px;border-bottom:2px solid var(--line-strong)}
+table.all td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.all td:first-child{color:var(--muted)}
+.tblbox{overflow-x:auto}
+@media (max-width:760px){.q{font-size:20px}.res-t{font-size:23px}.card{padding:20px}}
+</style>
+</head><body>
+<div id="root" class="theme dark" style="font-family: Inter, system-ui, sans-serif; color: var(--ink); background: var(--bg); min-height: 100%">
+<header style="border-bottom: 1px solid var(--line); background: var(--surface)">
+<nav style="max-width: 1120px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<a href="index.html" style="font-family: Inter, sans-serif; font-weight: 600; font-size: 20px; color: var(--ink); text-decoration: none; flex-grow: 1">CMC <span class="glow" style="color: var(--accent)">Stats</span></a>
+<a href="index.html#free-lesson" style="font-size: 15px; color: var(--ink); text-decoration: none">Free lessons</a>
+<a href="guide.html" style="font-size: 15px; color: var(--accent); font-weight: 600; text-decoration: none">Which test?</a>
+<a href="calculator.html" style="font-size: 15px; color: var(--ink); text-decoration: none">Calculators</a>
+<a href="index.html#about" style="font-size: 15px; color: var(--ink); text-decoration: none">About</a>
+<button type="button" class="theme-toggle" aria-label="Switch theme" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg class="i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><svg class="i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+</nav>
+</header>
+
+<main>
+<section class="wrap" style="padding-top: 56px; padding-bottom: 24px">
+<h1 style="margin: 0 0 14px; font-size: 42px; font-weight: 600; line-height: 1.12">Which test do I use?</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: var(--muted); max-width: 640px">Answer two or three questions about your data. You get the test, what to check first, where it is in JMP, and the lesson that works it through by hand.</p>
+</section>
+
+<section class="wrap" style="padding-bottom: 56px">
+<ol class="crumbs" id="crumbs" aria-label="Your answers"></ol>
+<div class="card" id="card" aria-live="polite"></div>
+</section>
+
+<section class="wrap" style="padding-bottom: 72px">
+<h2 style="margin: 0 0 8px; font-size: 26px; font-weight: 600">Every route at a glance</h2>
+<p style="margin: 0 0 18px; font-size: 16px; color: var(--muted)">The same guide as one table, for printing or quick reference.</p>
+<div class="tblbox"><table class="all" id="all"><thead><tr><th>Your question</th><th>Use</th><th>Lesson</th></tr></thead><tbody></tbody></table></div>
+<p style="margin: 18px 0 0; font-size: 14px; color: var(--muted)">JMP menu names can differ between versions. Results used for GMP decisions need validated software and your site's procedures.</p>
+</section>
+</main>
+
+<footer style="border-top: 1px solid var(--line)"><div style="max-width: 1120px; margin: 0 auto; padding: 32px 24px; font-size: 13px; line-height: 1.6; color: var(--muted)">
+<p style="margin: 0 0 8px">Educational material, not regulatory advice. Adapt methods and wording to your site's SOPs.</p>
+<p style="margin: 0">© 2026 Michael Brett · Hosted on GitHub Pages</p></div></footer>
+</div>
+
+<script>
+const L={
+  normality:{label:"Normality checks",href:"lessons/normality/",st:"free"},
+  l01:{label:"01 · Upper confidence limit for an SD",href:"lessons/01/",st:"free"},
+  eqvar:{label:"Equal variances",st:"course"},
+  tost:{label:"02 · TOST equivalence test",st:"course"},
+  tostp:{label:"02 · TOST equivalence test (covers separate samples; the paired version is coming)",st:"course"},
+  transfer:{label:"Scenario · Method transfer",st:"course"},
+  anova:{label:"F3 · One-way ANOVA",st:"course"},
+  ppk:{label:"05 · Process capability, Ppk",st:"course"},
+  f1:{label:"F1 · Confidence, prediction and tolerance intervals",st:"course"},
+  reg:{label:"F2 · Simple linear regression",st:"course"},
+  vc:{label:"03 · Variance components",st:"soon"},
+  stab:{label:"04 · Stability and shelf life",st:"soon"},
+  np:{label:"06 · Non-parametric capability",st:"soon"},
+  spc:{label:"Control charts",st:"soon"},
+  ss:{label:"Sample size and power",st:"soon"},
+  attr:{label:"Pass/fail data",st:"soon"},
+  agree:{label:"Method comparison and agreement",st:"soon"}
+};
+const Q={
+  start:{q:"What do you want to find out?",o:[
+    ["Can my data be treated as normal?","R:normality"],
+    ["Is the spread (precision) acceptable?","precision"],
+    ["Are two groups the same, or different?","two"],
+    ["Do three or more groups differ? (batches, lots, sites)","R:anova"],
+    ["Will the process meet its specification?","capability"],
+    ["Where will results fall? (intervals and limits)","intervals"],
+    ["How does a result change with level or time?","trend"],
+    ["Is the process stable over time?","R:spc"],
+    ["How many samples do I need?","R:ss"]]},
+  precision:{q:"What are you comparing the spread with?",o:[
+    ["A fixed limit, such as an SD or %RSD criterion","R:ucl"],
+    ["Another group's spread (two labs, two lines, two instruments)","R:eqvar"],
+    ["Nothing: I want to split it into sources (within batch, between batches, between analysts)","R:vc"]]},
+  two:{q:"What do you need to show?",o:[
+    ["That they are close enough to treat as the same (transfer, change, comparability)","eqv"],
+    ["Whether they differ at all","R:ttest"],
+    ["Whether two measurement methods agree on the same samples","R:agree"]]},
+  eqv:{q:"How were the results collected?",o:[
+    ["Separate samples in each group (each lab tests its own preparations; batches before and after a change)","R:tost"],
+    ["The same samples measured both ways (paired)","R:tostpaired"]]},
+  capability:{q:"What kind of results do you have?",o:[
+    ["Measured values that can be treated as normal","R:ppk"],
+    ["Measured values that cannot be treated as normal","R:npppk"],
+    ["Pass/fail results (defects, visual inspection, container closure)","R:attr"]]},
+  intervals:{q:"What should the interval cover?",o:[
+    ["The true mean","R:ci"],
+    ["The next single result","R:pi"],
+    ["A stated share of all results, such as 99% of batches","R:ti"]]},
+  trend:{q:"What is the question?",o:[
+    ["Is the response linear across a range? (method linearity, calibration)","R:reg"],
+    ["How long until results reach a specification limit? (shelf life)","R:stab"]]}
+};
+const R={
+  normality:{t:"Shapiro–Wilk test with a normal Q-Q plot",why:"Most of the methods here assume normal data, so check before you use them. Use Anderson–Darling instead if your SOP names it.",
+    first:["Results from several batches with different averages: test each batch, or the residuals from the batch means.","Above about 100 results, the test flags departures too small to matter: look at the plot and refer to a statistician.","Below about 10 results, a pass is weak evidence."],
+    jmp:"Analyze › Distribution › red triangle › Continuous Fit › Normal › Goodness of Fit",l:["normality"]},
+  ucl:{t:"One-sided upper confidence limit for the SD or %RSD",why:"With few results the sample SD can sit well below the true SD. Judge the criterion on the upper limit, not on s.",
+    first:["Normality: the χ² limit is sensitive to it."],jmp:"Analyze › Distribution › red triangle › Confidence Interval › Other › one-sided upper",l:["l01"]},
+  eqvar:{t:"F-test, or Levene's test (more robust)",why:"Tells you whether to pool the variances (pooled t or TOST) or keep them separate (Welch).",
+    first:["Normality for the F-test; Levene's test copes better without it."],jmp:"Analyze › Fit Y by X › red triangle › Unequal Variances",l:["eqvar"]},
+  vc:{t:"Variance components from ANOVA or REML",why:"Shows how much of the total variation is within a batch, between batches or between analysts. Batch-to-batch variation is part of the process.",
+    first:["Balanced data are easiest by hand; unbalanced data need REML."],jmp:"Analyze › Fit Model, factors as random effects, REML",l:["vc"]},
+  ttest:{t:"Two-sample t-test (Welch unless the variances are equal)",why:"Tests for a difference. A non-significant result does not show the groups are the same: to show that, use TOST.",
+    first:["Normality","Equal variances: pooled or Welch"],jmp:"Analyze › Fit Y by X › red triangle › t Test",l:["tost"]},
+  tost:{t:"TOST equivalence test",why:"Compare the 90% confidence interval for the difference with a margin set in advance. Only an interval wholly inside the margin shows equivalence.",
+    first:["The margin and its justification in the protocol, before any testing","Normality","Equal variances: pooled or Welch"],jmp:"Analyze › Fit Y by X › red triangle › Equivalence Test › Means",l:["tost","transfer"]},
+  tostpaired:{t:"Paired TOST: TOST on the differences",why:"Pairing removes sample-to-sample variation, so fewer results are needed to show equivalence.",
+    first:["Normality of the differences","The margin set in advance"],jmp:"Make a column of differences, then Analyze › Distribution › 90% confidence interval for the mean",l:["tostp"]},
+  ppk:{t:"Ppk and Pp, with a lower confidence bound",why:"Ppk uses the overall variation, so batch-to-batch variation is included. Report Cpk only for contrast: it leaves that variation out.",
+    first:["Normality","Show the intra-batch and inter-batch SD","Enough results: the lower bound depends on the number of results"],jmp:"Analyze › Quality and Process › Process Capability",l:["ppk"]},
+  npppk:{t:"Non-parametric (percentile) Ppk",why:"Uses the observed spread of the data instead of assuming a normal shape.",
+    first:["Plenty of results: percentile estimates need a lot of data"],jmp:"Analyze › Quality and Process › Process Capability, non-normal or non-parametric fit",l:["np"]},
+  attr:{t:"Confidence interval for a proportion; zero-failure sampling",why:"For pass/fail data. For example, 59 passes and no failures give 95% confidence that at least 95% of units conform.",
+    first:["Units tested independently","A failure defined before testing"],jmp:"Analyze › Distribution on the pass/fail column › Confidence Interval",l:["attr"]},
+  ci:{t:"Confidence interval for the mean",why:"Where the true mean is likely to be. It says nothing about individual results.",
+    first:["Normality, or enough results for the mean to behave"],jmp:"Analyze › Distribution › Summary Statistics (mean and its confidence limits)",l:["f1"]},
+  pi:{t:"Prediction interval",why:"Where the next single result is expected to fall. Wider than the confidence interval for the mean.",
+    first:["Normality"],jmp:"Analyze › Distribution › red triangle › Prediction Interval",l:["f1"]},
+  ti:{t:"Tolerance interval",why:"For example, 95% confidence that at least 99% of results fall inside. It describes the process spread and is often used to justify specifications.",
+    first:["Normality: tolerance intervals are sensitive to it","Choose both the coverage and the confidence"],jmp:"Analyze › Distribution › red triangle › Tolerance Interval",l:["f1"]},
+  reg:{t:"Simple linear regression: slope with its confidence interval, R², residual plot",why:"The residual plot, not R², is the evidence for linearity. R² can be high for a curve.",
+    first:["Results spread across the range","Look at the residuals for curvature or a funnel shape"],jmp:"Analyze › Fit Y by X › red triangle › Fit Line",l:["reg"]},
+  stab:{t:"Regression per batch, poolability tests, shelf life from the confidence bound (ICH Q1E)",why:"The shelf life is where the one-sided 95% confidence bound for the mean meets the specification limit.",
+    first:["Test whether batches can be pooled before combining them"],jmp:"Analyze › Fit Model with batch and time, or the Degradation platform",l:["stab"]},
+  agree:{t:"Bland–Altman plot, or Deming or Passing–Bablok regression",why:"Correlation is not agreement: two methods can correlate perfectly and still differ by a constant amount.",
+    first:["The same samples measured by both methods"],jmp:"Analyze › Fit Y by X › Fit Orthogonal (Deming); Bland–Altman from Matched Pairs",l:["agree"]},
+  anova:{t:"One-way ANOVA, then Tukey's test to see which groups differ",why:"ANOVA tells you the means are not all equal, not which ones differ. For batches, also split the variation into intra- and inter-batch SD.",
+    first:["Normality of the residuals","Similar spread in each group"],jmp:"Analyze › Fit Y by X › Means/Anova, then Compare Means › All Pairs, Tukey HSD",l:["anova"]},
+  spc:{t:"Control charts: individuals or X̄ chart with run rules",why:"Shows whether the process is stable and when a CPV signal needs action. Use the right sigma: within-subgroup for limits, overall for capability.",
+    first:["Results in time order","Enough results to set limits (often 20 to 30)"],jmp:"Analyze › Quality and Process › Control Chart Builder",l:["spc"]},
+  ss:{t:"Sample size and power",why:"Decide how many results before the study, from the margin or criterion and the expected spread. Too few, and even a good process can fail.",
+    first:["The margin or criterion","An estimate of the SD from development or validation data"],jmp:"DOE › Design Diagnostics › Sample Size Explorers",l:["ss"]}
+};
+let path=[];
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function lessonHtml(k){const x=L[k];
+  if(x.st==="free") return `<div class="lesson"><span class="tag free">Free</span><a href="${x.href}">${x.label}</a></div>`;
+  if(x.st==="course") return `<div class="lesson"><span class="tag">In the course</span><a href="index.html#course">${x.label}</a></div>`;
+  return `<div class="lesson"><span class="tag">Coming soon</span><span class="nm">${x.label}</span></div>`;}
+function render(){
+  const node=path.length?path[path.length-1].to:"start";
+  $("#crumbs").innerHTML=path.map(p=>`<li>${esc(p.label)}</li>`).join("");
+  let h="";
+  if(node.startsWith("R:")){const r=R[node.slice(2)];
+    h=`<div class="res"><p class="res-k">Use</p><h2 class="res-t">${r.t}</h2><p>${r.why}</p>
+      <h3>Check first</h3><ul>${r.first.map(f=>`<li>${f}</li>`).join("")}</ul>
+      <h3>In JMP</h3><code class="jmp">${r.jmp}</code>
+      <h3>Learn it</h3>${r.l.map(lessonHtml).join("")}</div>`;
+  } else {const q=Q[node];
+    h=`<h2 class="q">${q.q}</h2><div class="opts">`+q.o.map((o,i)=>`<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join("")+`</div>`;}
+  if(path.length) h+=`<div class="ctls"><button type="button" class="ctl" id="back">Back</button><button type="button" class="ctl" id="restart">Start again</button></div>`;
+  $("#card").innerHTML=h;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const o=Q[node].o[+b.dataset.i]; path.push({label:o[0],to:o[1]}); render(); const f=$("#card button"); if(f) f.focus();});
+  const bk=$("#back"); if(bk) bk.onclick=()=>{path.pop(); render();};
+  const rs=$("#restart"); if(rs) rs.onclick=()=>{path=[]; render();};
+}
+function table(){
+  const rows=[];
+  (function walk(node,trail){
+    if(node.startsWith("R:")){const k=node.slice(2),r=R[k]; rows.push(`<tr><td>${trail.join(" › ")}</td><td>${r.t}</td><td>${r.l.map(x=>L[x].label+(L[x].st==="free"?" (free)":L[x].st==="soon"?" (coming soon)":"")).join("<br>")}</td></tr>`); return;}
+    Q[node].o.forEach(o=>walk(o[1],trail.concat(o[0])));
+  })("start",[]);
+  $("#all tbody").innerHTML=rows.join("");
+}
+render(); table();
+</script>
+</body></html>
