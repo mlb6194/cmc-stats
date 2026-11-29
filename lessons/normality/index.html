@@ -382,8 +382,6 @@ function render(){
 }
 /* ---------------- live R (webR, runs in the browser) ---------------- */
 const WEBR_URL=window.WEBR_URL||'https://webr.r-wasm.org/v0.6.1/webr.mjs';
-// webR's own repository first, then R-universe, which builds browser versions of CRAN packages
-const RREPOS=window.RREPOS||['https://repo.r-wasm.org','https://cran.r-universe.dev'];
 const RS={code:{},out:{},img:{}}; let WR=null, WRP=null, RBUSY=false;
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function rboxHtml(k,code){
@@ -411,7 +409,7 @@ async function runR(k){
     const live=code.split('\n').map(l=>l.replace(/#.*$/,'')).join('\n');
     const pk=[...new Set([...live.matchAll(/([A-Za-z][A-Za-z0-9.]*)::|(?:library|require)\(([A-Za-z][A-Za-z0-9.]*)\)/g)].map(m=>m[1]||m[2]).filter(p=>!['stats','base','graphics','utils'].includes(p)))];
     for(const p of pk){ stat('Installing '+p+' (first time only, can take a minute)…');
-      try{ await w.installPackages([p],{quiet:true,repos:RREPOS}); }catch(e){}
+      try{ await w.installPackages([p],{quiet:true}); }catch(e){}
       let ok=false; try{ ok=await w.evalRBoolean('requireNamespace("'+p+'", quietly = TRUE)'); }catch(e){}
       if(!ok) out+='Note: the '+p+' package could not be loaded in the browser, so lines using it will fail here. It may not have a browser build yet; the same code works in R on your own machine.\n\n'; }
     stat('Running…');
