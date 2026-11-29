@@ -416,24 +416,29 @@ async function runR(k){
     if(/ggplot/.test(code)){
       const cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
       const P={bg:cv('--card'),ink:cv('--ink'),muted:cv('--muted'),line:cv('--line'),acc:cv('--accent'),acc2:cv('--accent2'),warn:cv('--warn')||'#A9480F'};
-      run=run.replace(/#0B4F8A/gi,P.acc).replace(/#6A9FD4/gi,P.acc2).replace(/#C2561A/gi,P.warn);
+      run=run.replace(/#0B4F8A/gi,P.acc).replace(/#6A9FD4/gi,P.acc2).replace(/#C2561A/gi,P.warn).replace(/colour = "white"/g,'colour = "'+P.bg+'"');
+      const DK=document.documentElement.classList.contains('dark');
+      P.pal=(DK?['#00F5C8','#FF9F5A','#7AA2FF','#F5D547','#C792EA','#00A88A','#FF7A9C','#9AA4B8']:['#0B4F8A','#A9480F','#3D7AB8','#2E7D4F','#7A4E9E','#B8860B','#5A6270','#9C2F5A']).map(x=>'"'+x+'"').join(', ');
       const q=x=>'"'+x+'"';
       try{ await w.evalRVoid(`if (requireNamespace("ggplot2", quietly = TRUE)) local({
   bg <- ${q(P.bg)}; ink <- ${q(P.ink)}; mu <- ${q(P.muted)}; ln <- ${q(P.line)}; ac <- ${q(P.acc)}; ac2 <- ${q(P.acc2)}; wa <- ${q(P.warn)}
   e <- asNamespace("ggplot2")
-  e$theme_set(e$theme_minimal(base_size = 13, base_family = "IBM Plex Sans") + e$theme(
+  cmc <- function(base_size = 13, ...) e$theme_minimal(base_size = base_size, base_family = "IBM Plex Sans") + e$theme(
     plot.background = e$element_rect(fill = bg, colour = NA), panel.background = e$element_rect(fill = bg, colour = NA),
     panel.grid.major = e$element_line(colour = ln, linewidth = 0.4), panel.grid.minor = e$element_blank(),
     text = e$element_text(colour = ink), axis.text = e$element_text(colour = mu), axis.title = e$element_text(colour = mu),
     plot.title = e$element_text(colour = ink, face = "bold"), legend.position = "bottom",
-    legend.key = e$element_rect(fill = bg, colour = NA), strip.text = e$element_text(colour = ink, face = "bold")))
+    legend.key = e$element_rect(fill = bg, colour = NA), strip.text = e$element_text(colour = ink, face = "bold"))
+  e$theme_set(cmc())
+  # lesson code ends with + theme_minimal(); in the browser the standard themes give the site-coloured one
+  for (f in c("theme_minimal", "theme_bw", "theme_light", "theme_classic", "theme_gray", "theme_grey", "theme_linedraw")) assign(f, cmc, envir = globalenv())
   up <- function(g, a) try(e$update_geom_defaults(g, a), silent = TRUE)
   up("path", list(colour = wa)); for (g in c("line", "step")) up(g, list(colour = ac))
   for (g in c("point", "jitter")) up(g, list(colour = ac))
   for (g in c("abline", "hline", "vline")) up(g, list(colour = wa))
   up("smooth", list(colour = wa, fill = wa)); for (g in c("bar", "col", "area")) up(g, list(fill = ac, colour = NA))
   up("boxplot", list(colour = ink, fill = bg)); up("crossbar", list(colour = wa))
-  options(ggplot2.discrete.colour = c(ac, wa, ac2, mu), ggplot2.discrete.fill = c(ac, wa, ac2, mu))
+  pal <- c(${P.pal}); options(ggplot2.discrete.colour = pal, ggplot2.discrete.fill = pal)
 })`); }catch(e){}
     }
     const sh=await new w.Shelter();
